@@ -9,15 +9,18 @@ Apply these rules while writing the Phase 1 artifacts, before the Completion Rep
 
 ### data-model.md
 
-1. Open with a logical ERD in an `erDiagram` block. Use crow's-foot multiplicities and the entity names from the spec's Key Entities. Put each attribute on its own line. Directly under the diagram, write one line naming the entities this feature adds and the ones it changes. Mermaid accepts `%%` comments only on a line of their own, so never put one after a statement.
-2. After the diagram, give each entity a field table:
+1. Find the system's data model first. When the constitution or the repo names a system-wide ERD file, that file is the source: read it and its reading guide, and draw only the stored tables this feature adds, changes or reads. Copy their names, relationship lines and attribute lines (type, PK/FK/UK and the quoted constraint notes) from that file, and its `classDef`/`class` lines for the tables drawn. Never rename a table or column after a screen label. When there is no such file, draw a logical ERD from the spec's Key Entities. Use crow's-foot multiplicities, put each attribute on its own line, and put a Mermaid `%%` comment only on a line of its own.
+2. Directly under the diagram, write one line naming the tables this feature adds and the ones it changes, with the columns. When the system ERD is a separate file, the same change is a task that edits that file, so the file stays the source.
+3. When the schema that runs today differs from the system ERD (a rewrite in progress), add a table after the diagram: each system-ERD table this feature uses, the table that holds it today, and what this feature does there.
+4. The ERD holds what is stored. An API response, a view model or a screen's local state is not an entity: describe it in a field table whose Source names the table and column of each field, or says how it is derived.
+5. After the diagram, give each table this feature adds or changes a field table:
 
    | Field | Type | Required | Source | Notes |
    |---|---|---|---|---|
 
    Source is one of: user input, derived, external (name the system), default. Do not store a derived field; say how it is derived instead.
-3. For each entity with a lifecycle, add a `stateDiagram-v2`. Label every transition with its cause: a user story, an FR ID, an event or a timer. Every state must be reachable, and every state that is not final must have a way out.
-4. An app without a database still has entities: what it holds (settings, drafts, caches) and the shape of the records it reads from other systems. Draw those.
+6. For each entity with a lifecycle, add a `stateDiagram-v2`. Label every transition with its cause: a user story, an FR ID, an event or a timer. Every state must be reachable, and every state that is not final must have a way out. When the system ERD names the states (a quoted note such as "draft submitted approved"), use exactly those states.
+7. An app with no database of its own (a mobile or desktop client) draws what it holds (settings, drafts, caches) and the shape of the records it reads from other systems as its entities.
 
 ### contracts/
 

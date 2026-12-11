@@ -8,10 +8,10 @@ The preset appends to the core `speckit.plan` and `speckit.analyze` commands. It
 
 | Artifact | Added by this preset |
 |---|---|
-| `data-model.md` | A logical ERD (`erDiagram`), a field table per entity with each field's source (user input, derived, external, default), and a `stateDiagram-v2` for each entity with a lifecycle, with every transition labelled by its cause |
+| `data-model.md` | A logical ERD (`erDiagram`) of stored tables only. When the project names a system-wide ERD, the tables this feature uses are copied from it unchanged, and a rewrite in progress maps each to today's table. A field table per added or changed table with each field's source (user input, derived, external, default), field tables for API responses and screen state, and a `stateDiagram-v2` for each entity with a lifecycle, with every transition labelled by its cause |
 | `contracts/` | A `sequenceDiagram` for each flow that crosses a boundary (network, another process, an OS service), including timeouts and the failure path |
 | `plan.md` | A context diagram (`flowchart`) when the feature adds or changes an external system or a deployable unit; a Screens table (screen, user stories, visible states, mock link) when the UI changes |
-| `/speckit.analyze` report | A "Diagrams" category: entities missing from the ERD, transitions without a cause, unreachable or dead-end states, UI stories without a screen, boundary flows without a failure path |
+| `/speckit.analyze` report | A "Diagrams" category: entities missing from the ERD, core tables renamed or stripped of their notes, non-stored shapes drawn as entities, transitions without a cause, unreachable or dead-end states, UI stories without a screen, boundary flows without a failure path |
 
 In an existing codebase the plan draws only what the change adds or changes, and names the file that defines each existing part it shows.
 
@@ -20,7 +20,7 @@ In an existing codebase the plan draws only what the change adds or changes, and
 Requires Spec Kit 1.4.0 or later in a project set up with `specify init`.
 
 ```bash
-specify preset add --from https://github.com/YosukeIida/spec-kit-preset-design-diagrams/archive/refs/tags/v0.1.1.zip
+specify preset add --from https://github.com/YosukeIida/spec-kit-preset-design-diagrams/archive/refs/tags/v0.1.2.zip
 ```
 
 Spec Kit's scripts need a Python with PyYAML to resolve templates once any preset is installed. If `python3` on your machine lacks PyYAML, point Spec Kit at one that has it:
