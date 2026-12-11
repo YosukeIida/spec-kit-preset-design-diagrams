@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "design-diagrams"
   name: "Design Diagrams"
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Adds Mermaid ERD, state, sequence and context diagrams and a screen map to plan artifacts, drawn only for what each change touches."
   author: "YosukeIida"
   repository: "https://github.com/YosukeIida/spec-kit-preset-design-diagrams"

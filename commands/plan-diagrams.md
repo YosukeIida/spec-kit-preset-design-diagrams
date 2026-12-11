@@ -26,7 +26,7 @@ Apply these rules while writing the Phase 1 artifacts, before the Completion Rep
 ### plan.md
 
 - If the feature adds or changes an external system or a deployable unit, add a context diagram (`flowchart`, C4 level 1 or 2) under Technical Context.
-- If the feature adds or changes UI, add a `## Screens` section:
+- If the feature adds or changes UI, add a `## Screens` section. Keep the heading `## Screens` when the plan is written in another language, and add the translation after it (`## Screens（画面）`): the screen-flow mock finds the table by this heading.
 
   | Screen | User stories | Visible states | Mock |
   |---|---|---|---|

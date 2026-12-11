@@ -20,7 +20,7 @@ In an existing codebase the plan draws only what the change adds or changes, and
 Requires Spec Kit 1.4.0 or later in a project set up with `specify init`.
 
 ```bash
-specify preset add --from https://github.com/YosukeIida/spec-kit-preset-design-diagrams/archive/refs/tags/v0.1.0.zip
+specify preset add --from https://github.com/YosukeIida/spec-kit-preset-design-diagrams/archive/refs/tags/v0.1.1.zip
 ```
 
 Spec Kit's scripts need a Python with PyYAML to resolve templates once any preset is installed. If `python3` on your machine lacks PyYAML, point Spec Kit at one that has it:
