@@ -29,16 +29,21 @@ Apply these rules while writing the Phase 1 artifacts, before the Completion Rep
 ### plan.md
 
 - If the feature adds or changes an external system or a deployable unit, add a context diagram (`flowchart`, C4 level 1 or 2) under Technical Context.
-- If the feature adds or changes UI, add a `## Screens` section. Keep the heading `## Screens` when the plan is written in another language, and add the translation after it (`## Screens（画面）`): the screen-flow mock finds the table by this heading.
+### spec.md: screens
+
+The screens belong to spec.md, which the screen-flow mock writes before the plan.
+
+- If the feature adds or changes UI and spec.md has no `## Screens` section, add one before its requirements. Keep the heading `## Screens` in any language, with the translation after it (`## Screens（画面）`): the screen-flow mock finds the table by this heading.
 
   | Screen | User stories | Visible states | Mock |
   |---|---|---|---|
 
   Visible states lists what the user can see change (for example: empty, loading, error, sending). Mock links the screen mock when one exists, otherwise "none".
+- Answer each row of spec.md's `## Screen questions` in research.md, as a decision with its rationale, or mark it there as one the user must decide. Leave the rows in spec.md: the mock's run after the plan draws each answer and deletes its row.
 
 ### Done when (additional)
 
 - [ ] data-model.md opens with an `erDiagram`, or one line saying why there is none
 - [ ] every entity with a lifecycle has a `stateDiagram-v2` with labelled transitions
 - [ ] every boundary-crossing flow has a `sequenceDiagram` with its failure path
-- [ ] plan.md has a Screens section if the UI changes
+- [ ] spec.md has a Screens section if the UI changes, and research.md answers or flags each screen question

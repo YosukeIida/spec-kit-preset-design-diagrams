@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- The Screens table moves from plan.md to spec.md, where the screen-flow mock (0.3.0) writes it before the plan. The plan answers each of spec.md's screen questions in research.md, and analyze flags one left open once tasks exist.
+
 ## 0.1.2
 
 - When the project names a system-wide ERD, data-model.md copies the tables it uses from that file (names, attributes, constraint notes, relationship labels) and draws only stored tables. API responses and screen state go in field tables. A rewrite in progress also maps each table to the one that holds it today.
